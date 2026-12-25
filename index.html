@@ -3,150 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dounia & Sajai 💍</title>
+  <title>Dounia & Sajai</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: #fff;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(255, 59, 130, 0.35), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.32), transparent 48%),
-        linear-gradient(160deg, #0d0714 0%, #1d0c28 55%, #0b0610 100%);
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #ffffff;
+      background: linear-gradient(160deg, #1b0924 0%, #4a1238 55%, #120618 100%);
     }
     .card {
-      position: relative;
-      width: min(460px, 100%);
-      padding: 38px 28px 32px;
-      border-radius: 30px;
+      width: 100%;
+      max-width: 420px;
+      background: #26102e;
+      border: 2px solid #ff5c9d;
+      border-radius: 24px;
+      padding: 28px 22px;
       text-align: center;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), inset 0 0 32px rgba(255, 92, 152, 0.12);
     }
     .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
+      font-size: 12px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 77, 136, 0.18);
-      border: 1px solid rgba(255, 130, 175, 0.35);
-      color: #ffd1e3;
-      margin-bottom: 18px;
+      color: #ffb3d1;
+      margin-bottom: 12px;
     }
-    .box-btn {
-      font-size: 76px;
-      background: none;
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    .names { font-size: 18px; color: #ff85b5; font-weight: 700; margin-bottom: 18px; }
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
       border: none;
-      cursor: pointer;
-      display: inline-grid;
-      place-items: center;
-      margin: 4px auto 12px;
-      transition: transform 0.28s cubic-bezier(.22,1.4,.36,1);
-      filter: drop-shadow(0 14px 30px rgba(255, 54, 128, 0.55));
-      animation: floatBox 2.4s ease-in-out infinite;
-    }
-    .box-btn:hover { transform: scale(1.14) rotate(-3deg); }
-    @keyframes floatBox {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
-    }
-    h1 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .names {
-      margin-top: 6px;
-      font-size: 1.05rem;
-      color: #ff9bc4;
-      font-weight: 600;
-    }
-    .hint {
-      margin-top: 8px;
-      font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.72);
-    }
-    .reveal {
-      display: none;
-      margin-top: 22px;
-      padding: 22px 18px;
-      border-radius: 22px;
-      background: linear-gradient(160deg, rgba(255, 64, 129, 0.22), rgba(255, 255, 255, 0.07));
-      border: 1px solid rgba(255, 165, 202, 0.32);
-      animation: popIn 0.42s cubic-bezier(.16,1,.3,1);
-    }
-    .reveal.open { display: block; }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.94); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .love {
-      font-size: 1.4rem;
-      font-weight: 800;
+      border-radius: 14px;
+      background: #ff3b82;
       color: #fff;
-      text-shadow: 0 0 22px rgba(255, 79, 144, 0.75);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .quote {
-      margin-top: 10px;
-      font-size: 1.06rem;
-      line-height: 1.55;
-      color: #ffe8f1;
+    .box {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #3a1746;
+      border: 1px solid #ff85b5;
     }
-    .sig-wrap {
+    .box.show { display: block; }
+    .love { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+    .msg { font-size: 17px; line-height: 1.5; color: #ffe6f0; }
+    .sig {
       margin-top: 18px;
       padding-top: 14px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.22);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
+      border-top: 1px dashed #ff85b5;
+      font-size: 24px;
+      color: #ff9ec4;
     }
-    .sig-text {
-      font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: 1.85rem;
-      color: #ff85b5;
-      letter-spacing: 0.03em;
-    }
-    .heart-svg {
-      width: 82px;
-      height: 74px;
-      overflow: visible;
-    }
-    .heart-path {
-      fill: rgba(255, 59, 130, 0.22);
-      stroke: #ff4d8d;
-      stroke-width: 3.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 260;
-      stroke-dashoffset: 260;
-    }
-    .reveal.open .heart-path {
-      animation: drawHeart 1.35s ease forwards, beat 1.3s ease-in-out 1.4s infinite;
-    }
-    @keyframes drawHeart {
-      to { stroke-dashoffset: 0; }
-    }
-    @keyframes beat {
-      0%, 100% { transform: scale(1); transform-origin: center; }
-      35% { transform: scale(1.13); transform-origin: center; }
-    }
-    .particle {
-      position: fixed;
-      bottom: -36px;
-      pointer-events: none;
-      animation: rise linear forwards;
-    }
-    @keyframes rise {
-      0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
-      15% { opacity: 1; }
-      100% { transform: translateY(-112vh) translateX(var(--drift, 35px)) rotate
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tag">Special Box</div>
+    <h1>Pour Dounia</h1>
+    <div class="names">Dounia × Sajai</div>
+    <button class="btn" id="btn" type="button">Ouvrir la boîte 🎁</button>
+
+    <div class="box" id="box">
+      <div class="love">I love you</div>
+      <div class="msg">wakha nt9ale9 3lik nb9a dima nbghik ❤️❤️💍</div>
+      <div class="sig">❤️ — Sajai 💍</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("btn").addEventListener("click", function () {
+      document.getElementById("box").classList.add("show");
+      this.textContent = "Boîte ouverte 💝";
+    });
+  </script>
+</body>
+</html>
